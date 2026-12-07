@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GETSUPRO — Login (Editorial)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas-alabaster': '#F7F3EA',
+            'surface-linen': '#EFE9DC',
+            'surface-white': '#FFFFFF',
+            'ink-charcoal': '#1E242B',
+            'ink-muted': '#5A626A',
+            'prussian-navy': '#19334F',
+            'harvest-crimson': '#C92A1E',
+            'harvest-crimson-hover': '#AD2217',
+            'coral-accent': '#FF6B5A',
+            'border-sand': '#D9D0C1',
+          },
+          fontFamily: {
+            'serif-display': ['"Gelasio"', 'Georgia', 'serif'],
+            'sans-ui': ['"Lato"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'editorial-display': ['40px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'editorial-sub': ['22px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '500' }],
+            'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.01em', fontWeight: '700' }],
+            'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+            'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&amp;family=Lato:wght@400;500;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .soft-capsule {
+      box-shadow: 6px 6px 14px rgba(25, 51, 79, 0.06), -6px -6px 14px rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-canvas-alabaster text-ink-charcoal font-sans-ui antialiased m-0 p-0">
+  <main class="min-h-[1024px] w-full grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Editorial Auth Column -->
+    <section class="lg:col-span-6 flex flex-col justify-between px-8 py-10 sm:px-14 lg:px-16 xl:px-20 bg-canvas-alabaster">
+
+      <!-- Top Brand Eyebrow -->
+      <div class="flex items-center justify-between border-b border-border-sand pb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-coral-accent/10 border border-coral-accent/35 text-coral-accent">
+            <i class="fa-solid fa-leaf text-sm" aria-hidden="true"></i>
+          </span>
+          <span class="font-serif-display text-lg font-bold tracking-wide text-prussian-navy uppercase">GETSUPRO</span>
+        </div>
+        <span class="font-mono text-mono-xs uppercase text-ink-muted">Wholesale Produce Market</span>
+      </div>
+
+      <!-- Centered Form Container -->
+      <div class="w-full max-w-[420px] mx-auto my-10">
+
+        <!-- Editorial Header -->
+        <header class="mb-8 flex flex-col gap-2">
+          
+          <h1 class="font-serif-display text-editorial-display text-prussian-navy text-balance">
+            Sign in to GETSUPRO
+          </h1>
+          <p class="font-sans-ui text-body-md text-ink-muted text-pretty">
+            Select your portal below, then sign in with your company credentials.
+          </p>
+        </header>
+
+        <!-- Segmented Portal Switcher -->
+        <div role="tablist" aria-label="Select Account Portal" class="relative grid grid-cols-2 p-1 rounded-lg bg-surface-linen border border-border-sand mb-7">
+          <div id="portalPill" aria-hidden="true" class="absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-md bg-prussian-navy shadow-sm transition-transform duration-300 ease-out translate-x-0 pointer-events-none"></div>
+          <button type="button" role="tab" id="tab-wholesaler" aria-selected="true" tabindex="0" onclick="switchPortal(&#39;wholesaler&#39;)" class="relative z-10 py-2.5 px-3 rounded-md font-sans-ui text-label-md text-surface-white transition-colors duration-200 cursor-pointer">
+            Wholesaler </button>
+          <button type="button" role="tab" id="tab-buyer" aria-selected="false" tabindex="-1" onclick="switchPortal(&#39;buyer&#39;)" class="relative z-10 py-2.5 px-3 rounded-md font-sans-ui text-label-md text-ink-muted hover:text-ink-charcoal transition-colors duration-200 cursor-pointer">
+            Buyer </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="flex flex-col gap-5">
+          <input type="hidden" id="selectedPortal" name="portal" value="wholesaler">
+
+          <!-- Email or Phone Capsule Field -->
+          <div class="flex flex-col gap-1.5">
+            <label for="identifier" class="font-sans-ui text-label-md text-ink-charcoal pl-4">
+              Registered Email or Phone
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-ink-muted" aria-hidden="true">
+                <i class="fa-regular fa-envelope text-base"></i>
+              </span>
+              <input type="text" id="identifier" name="identifier" required autocomplete="username" placeholder="Email or phone" class="w-full bg-surface-white text-ink-charcoal placeholder:text-ink-muted/60 border-0 rounded-full pl-12 pr-5 py-3.5 font-sans-ui text-body-md soft-capsule focus:outline-none focus:ring-2 focus:ring-prussian-navy/35 transition-all duration-200">
+            </div>
+          </div>
+
+          <!-- Password Capsule Field -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between px-4">
+              <label for="password" class="font-sans-ui text-label-md text-ink-charcoal">
+                Password
+              </label>
+              <a href="#" onclick="event.preventDefault()" class="font-sans-ui text-sm font-medium text-prussian-navy hover:text-harvest-crimson transition-colors">
+                Forgot password?
+              </a>
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-ink-muted" aria-hidden="true">
+                <i class="fa-solid fa-lock text-sm"></i>
+              </span>
+              <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Password" class="w-full bg-surface-white text-ink-charcoal placeholder:text-ink-muted/60 border-0 rounded-full pl-12 pr-12 py-3.5 font-sans-ui text-body-md soft-capsule focus:outline-none focus:ring-2 focus:ring-prussian-navy/35 transition-all duration-200">
+              <button type="button" id="togglePasswordBtn" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 pr-5 flex items-center text-ink-muted hover:text-ink-charcoal transition-colors cursor-pointer rounded-r-full">
+                <i id="eyeIcon" class="fa-regular fa-eye-slash text-base" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Capsule CTA -->
+          <div class="pt-2">
+            <button type="submit" id="submitBtn" class="w-full py-3.5 px-6 rounded-full bg-harvest-crimson hover:bg-harvest-crimson-hover text-surface-white font-sans-ui text-label-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer flex items-center justify-center gap-2 shadow-sm">
+              <span>Sign In to Getsupro</span>
+              <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Partner Registration Forms Container -->
+        <div class="mt-6 p-4 rounded-xl bg-surface-linen border border-border-sand">
+          <p class="font-mono text-mono-xs uppercase text-ink-muted mb-3">
+            Registration Forms
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="openRegistrationForm(&#39;wholesaler&#39;)" class="py-2.5 px-3 rounded-lg bg-surface-white hover:bg-prussian-navy text-prussian-navy hover:text-surface-white border border-border-sand font-sans-ui text-label-md transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+              <i class="fa-regular fa-file-lines text-sm" aria-hidden="true"></i>
+              <span>Wholesaler Form</span>
+            </button>
+            <button type="button" onclick="openRegistrationForm(&#39;buyer&#39;)" class="py-2.5 px-3 rounded-lg bg-surface-white hover:bg-prussian-navy text-prussian-navy hover:text-surface-white border border-border-sand font-sans-ui text-label-md transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+              <i class="fa-regular fa-file-lines text-sm" aria-hidden="true"></i>
+              <span>Buyer Form</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Status Toast -->
+        <div id="statusMessage" role="status" aria-live="polite" class="hidden mt-5 px-4 py-3 rounded-lg bg-surface-linen text-ink-charcoal border border-border-sand font-sans-ui text-sm font-medium"></div>
+      </div>
+
+      <!-- Footer Metadata -->
+      <footer class="flex items-center justify-between border-t border-border-sand pt-5 text-ink-muted">
+        <span class="font-mono text-mono-xs uppercase">Windows Desktop</span>
+        <span class="font-sans-ui text-sm">New here? Ask your market admin for an invite</span>
+      </footer>
+    </section>
+
+    <!-- Right Editorial Brand Panel -->
+    <section class="hidden lg:flex lg:col-span-6 p-6 bg-canvas-alabaster">
+      <div class="relative w-full min-h-[calc(1024px-3rem)] rounded-2xl overflow-hidden bg-prussian-navy border border-prussian-navy shadow-sm flex flex-col items-center justify-center px-12 text-center" data-stitch-vh="min-h-[calc(1024px-3rem)]===min-h-[calc(100vh-3rem)]">
+        <div class="flex flex-col items-center gap-5">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-coral-accent/10 border border-coral-accent/35 text-coral-accent">
+            <i class="fa-solid fa-leaf text-2xl" aria-hidden="true"></i>
+          </span>
+          <h2 class="font-serif-display text-5xl xl:text-6xl font-bold tracking-[0.14em] uppercase text-surface-white">
+            GETSUPRO
+          </h2>
+          <div class="w-12 h-1 rounded-full bg-harvest-crimson" aria-hidden="true"></div>
+          <p class="font-mono text-mono-xs uppercase tracking-[0.22em] text-canvas-alabaster/80">
+            Wholesale Produce Market
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchPortal(portal) {
+      const wholesalerTab = document.getElementById('tab-wholesaler');
+      const buyerTab = document.getElementById('tab-buyer');
+      const portalPill = document.getElementById('portalPill');
+      const portalInput = document.getElementById('selectedPortal');
+      portalInput.value = portal;
+
+      if (portal === 'wholesaler') {
+        portalPill.classList.remove('translate-x-full');
+        portalPill.classList.add('translate-x-0');
+
+        wholesalerTab.classList.add('text-surface-white');
+        wholesalerTab.classList.remove('text-ink-muted', 'hover:text-ink-charcoal');
+        wholesalerTab.setAttribute('aria-selected', 'true');
+        wholesalerTab.setAttribute('tabindex', '0');
+
+        buyerTab.classList.remove('text-surface-white');
+        buyerTab.classList.add('text-ink-muted', 'hover:text-ink-charcoal');
+        buyerTab.setAttribute('aria-selected', 'false');
+        buyerTab.setAttribute('tabindex', '-1');
+      } else {
+        portalPill.classList.remove('translate-x-0');
+        portalPill.classList.add('translate-x-full');
+
+        buyerTab.classList.add('text-surface-white');
+        buyerTab.classList.remove('text-ink-muted', 'hover:text-ink-charcoal');
+        buyerTab.setAttribute('aria-selected', 'true');
+        buyerTab.setAttribute('tabindex', '0');
+
+        wholesalerTab.classList.remove('text-surface-white');
+        wholesalerTab.classList.add('text-ink-muted', 'hover:text-ink-charcoal');
+        wholesalerTab.setAttribute('aria-selected', 'false');
+        wholesalerTab.setAttribute('tabindex', '-1');
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const passwordInput = document.getElementById('password');
+      const eyeIcon = document.getElementById('eyeIcon');
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      } else {
+        passwordInput.type = 'password';
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const portal = document.getElementById('selectedPortal').value;
+      const identifier = document.getElementById('identifier').value.trim();
+      const submitBtn = document.getElementById('submitBtn');
+      const statusBox = document.getElementById('statusMessage');
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i><span>Signing In...</span>';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Sign In to Getsupro</span><i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>';
+        statusBox.classList.remove('hidden');
+        const portalLabel = portal === 'wholesaler' ? 'Wholesaler Portal' : 'Buyer Portal';
+        statusBox.textContent = `Authenticated into ${portalLabel} as ${identifier}`;
+      }, 700);
+    }
+
+    function openRegistrationForm(type) {
+      const statusBox = document.getElementById('statusMessage');
+      statusBox.classList.remove('hidden');
+      const formLabel = type === 'wholesaler' ? 'Wholesaler Form' : 'Buyer Form';
+      statusBox.textContent = `Opening ${formLabel}...`;
+    }
+  </script>
+
+
+</body></html>
